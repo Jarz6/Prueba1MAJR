@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Device Detail{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">Device: {{ device.name }}</h2>
+
+<!-- Información del dispositivo -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <p><strong>Category:</strong> {{ device.category.name }}</p>
+        <p><strong>Zone:</strong> {{ device.zone.name }}</p>
+        <p><strong>Organization:</strong> {{ device.organization.name }}</p>
+        <p><strong>Created at:</strong> {{ device.created_at }}</p>
+    </div>
+</div>
+
+<!-- Últimas 20 mediciones -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5>Last 20 Measurements</h5>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Value</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in measurements %}
+                    <tr>
+                        <td>{{ m.value }}</td>
+                        <td>{{ m.timestamp }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="2">No measurements available</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Últimas 10 alertas -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5>Last 10 Alerts</h5>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Message</th>
+                    <th>Severity</</th>
+                    <th>Created at</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in alerts %}
+                    <tr>
+                        <td>{{ a.message }}</td>
+                        <td>{{ a.severity }}</td>
+                        <td>{{ a.created_at }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3">No alerts available</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

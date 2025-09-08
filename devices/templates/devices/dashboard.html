@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">EcoEnergy Dashboard</h2>
+
+<div class="row">
+    <!-- Dispositivos por categoría -->
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5>Devices by Category</h5>
+                <ul>
+                    {% for cat in devices_by_category %}
+                        <li>{{ cat.name }}: {{ cat.count }}</li>
+                    {% empty %}
+                        <li>No categories available</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dispositivos por zona -->
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5>Devices by Zone</h5>
+                <ul>
+                    {% for zone in devices_by_zone %}
+                        <li>{{ zone.name }}: {{ zone.count }}</li>
+                    {% empty %}
+                        <li>No zones available</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alertas de la semana -->
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5>Weekly Alerts</h5>
+                <ul>
+                    {% for alert in alerts_summary %}
+                        <li>{{ alert.severity }}: {{ alert.count }}</li>
+                    {% empty %}
+                        <li>No alerts this week</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Últimas 10 mediciones -->
+<div class="card shadow-sm mt-4">
+    <div class="card-body">
+        <h5>Last 10 Measurements</h5>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Device</th>
+                    <th>Value</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in last_measurements %}
+                    <tr>
+                        <td>{{ m.device.name }}</td>
+                        <td>{{ m.value }}</td>
+                        <td>{{ m.timestamp }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3">No measurements available</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

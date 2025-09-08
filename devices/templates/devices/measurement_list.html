@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Measurements{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">All Measurements</h2>
+
+<table class="table table-striped shadow-sm">
+    <thead>
+        <tr>
+            <th>Device</th>
+            <th>Value</th>
+            <th>Timestamp</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in measurements %}
+            <tr>
+                <td>{{ m.device.name }}</td>
+                <td>{{ m.value }}</td>
+                <td>{{ m.timestamp }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3" class="text-center">No measurements available</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
